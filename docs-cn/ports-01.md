@@ -1,4 +1,4 @@
-# ComfyUI-Frame-Interpolation · 接线图册
+# Frame Interpolation · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `VFI FloatToInt`　·　菜单 `ComfyUI-Frame-Interpolation`
 
-```mermaid
-flowchart LR
-    N["VFI FloatToInt"]
-    A["float · FLOAT"] -->|必填| N
-    N -->|输出| Z["INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![VFI FloatToInt · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -42,17 +34,7 @@ flowchart LR
 
 工作流标识 `AMT VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["AMT VFI"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![AMT VFI · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -69,17 +51,7 @@ flowchart LR
 
 工作流标识 `ATM VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["ATM VFI (only supports 2x multiplier)"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT<br/>另有 1 项"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![ATM VFI (only supports 2x multiplier) · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -97,17 +69,7 @@ flowchart LR
 
 工作流标识 `CAIN VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["CAIN VFI"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CAIN VFI · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -124,17 +86,7 @@ flowchart LR
 
 工作流标识 `FILM VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["FILM VFI"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![FILM VFI · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -151,17 +103,7 @@ flowchart LR
 
 工作流标识 `FLAVR VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["FLAVR VFI"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT<br/>另有 1 项"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![FLAVR VFI · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -179,17 +121,7 @@ flowchart LR
 
 工作流标识 `GMFSS Fortuna VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["GMFSS Fortuna VFI"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![GMFSS Fortuna VFI · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -206,17 +138,7 @@ flowchart LR
 
 工作流标识 `IFRNet VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["IFRNet VFI"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT<br/>另有 1 项"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IFRNet VFI · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -234,17 +156,7 @@ flowchart LR
 
 工作流标识 `IFUnet VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["IFUnet VFI"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT<br/>另有 2 项"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![IFUnet VFI · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -263,17 +175,7 @@ flowchart LR
 
 工作流标识 `M2M VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["M2M VFI"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![M2M VFI · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

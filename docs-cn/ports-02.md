@@ -1,4 +1,4 @@
-# ComfyUI-Frame-Interpolation · 接线图册
+# Frame Interpolation · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)
 
@@ -17,15 +17,7 @@
 
 工作流标识 `Make Interpolation State List`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["Make Interpolation State List"]
-    A["frame_indices · STRING<br/>is_skip_list · BOOLEAN"] -->|必填| N
-    N -->|输出| Z["INTERPOLATION_STATES"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Make Interpolation State List · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -39,17 +31,7 @@ flowchart LR
 
 工作流标识 `MOMO VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["MOMO VFI (only supports 2x multiplier)"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT<br/>另有 1 项"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![MOMO VFI (only supports 2x multiplier) · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -67,17 +49,7 @@ flowchart LR
 
 工作流标识 `RIFE VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["RIFE VFI (recommend rife4.25+)"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT<br/>另有 6 项"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![RIFE VFI (recommend rife4.25+) · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -100,17 +72,7 @@ flowchart LR
 
 工作流标识 `Sepconv VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["Sepconv VFI"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Sepconv VFI · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -127,17 +89,7 @@ flowchart LR
 
 工作流标识 `STMFNet VFI`　·　菜单 `ComfyUI-Frame-Interpolation/VFI`
 
-```mermaid
-flowchart LR
-    N["STMFNet VFI"]
-    A["ckpt_name · COMBO<br/>frames · IMAGE<br/>clear_cache_after_n_frames · INT<br/>multiplier · INT<br/>另有 1 项"] -->|必填| N
-    B["optional_interpolation_states · INTERPOLATION_STATES"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![STMFNet VFI · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -155,17 +107,7 @@ flowchart LR
 
 工作流标识 `KSampler Gradually Adding More Denoise (efficient)`　·　菜单 `ComfyUI-Frame-Interpolation/others`
 
-```mermaid
-flowchart LR
-    N["KSampler Gradually Adding More Denoise (efficient)"]
-    A["model · MODEL<br/>positive · CONDITIONING<br/>negative · CONDITIONING<br/>latent_image · LATENT<br/>另有 8 项"] -->|必填| N
-    B["optional_vae · VAE"] -->|可选| N
-    N -->|输出| Z["MODEL<br/>CONDITIONING+ · CONDITIONING<br/>CONDITIONING- · CONDITIONING<br/>LATENT<br/>另有 1 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![KSampler Gradually Adding More Denoise (efficient) · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

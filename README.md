@@ -1,25 +1,20 @@
-# Frame Interpolation
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Frame Interpolation · 在相邻帧之间插帧制作慢动作视频"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/034-frame-count-conversion.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
 
 在相邻视频帧之间生成中间帧，提供 RIFE、FILM、AMT 等插帧算法。导出时提高帧率可保持原片时长，沿用原帧率则可得到慢动作效果。
 
-[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/034-frame-count-conversion.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["准备连续帧"] --> B["选择RIFE插帧"] --> C["生成中间帧"] --> D["按原帧率导出慢动作"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![准备连续帧 → 选择RIFE插帧 → 生成中间帧 → 按原帧率导出慢动作](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.16**　·　**16** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-frame-interpolation-offline@1.0.16 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-frame-interpolation-offline@1.0.16 --mode local --no-
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -51,6 +46,10 @@ comfy node install comfyui-frame-interpolation-offline@1.0.16 --mode local --no-
 | [Sepconv VFI](docs-cn/ports-02.md#node-14) | `Sepconv VFI` | 4 / 1 | `IMAGE` |
 | [STMFNet VFI](docs-cn/ports-02.md#node-15) | `STMFNet VFI` | 5 / 1 | `IMAGE` |
 | [KSampler Gradually Adding More Denoise (efficient)](docs-cn/ports-02.md#node-16) | `KSampler Gradually Adding More Denoise (efficient)` | 12 / 1 | `MODEL` · `CONDITIONING` · `LATENT` … |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
