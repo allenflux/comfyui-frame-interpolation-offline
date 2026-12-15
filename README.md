@@ -1,59 +1,87 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Frame Interpolation · 在相邻帧之间插帧制作慢动作视频"></h1>
+# Frame Interpolation
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/034-frame-count-conversion.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-在相邻视频帧之间生成中间帧，提供 RIFE、FILM、AMT 等插帧算法。导出时提高帧率可保持原片时长，沿用原帧率则可得到慢动作效果。
+## 简介
 
-## 使用示例
+在相邻视频帧之间生成中间帧，提供 RIFE、FILM、AMT 等插帧算法。
 
-![准备连续帧 → 选择RIFE插帧 → 生成中间帧 → 按原帧率导出慢动作](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 提供 RIFE、FILM 和 AMT 等插帧算法
+- RIFE 支持自定义插帧倍数和批量大小
+- 可指定缓存清理的帧间隔
+
+<details>
+<summary>常用参数的可选值</summary>
+
+- [RIFE VFI (recommend rife4.25+)](docs-cn/ports-02.md#node-13) · `dtype`  
+  `float32` · `float16` · `bfloat16`
+
+</details>
+
+<a name="catalog"></a>
+
+[查看全部 16 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>用插帧制作慢动作视频</summary>
+
+在相邻画面之间生成过渡帧。沿用原帧率导出可以制作慢动作，按插帧倍数相应提高输出帧率则可以保持接近原片的时长。
+
+相关节点　[RIFE VFI (recommend rife4.25+)](docs-cn/ports-02.md#node-13)
+
+![用插帧制作慢动作视频](docs-cn/art/workflow.svg)
+
+![RIFE VFI (recommend rife4.25+) 接线图](docs-cn/art/node-013.svg)
+
+</details>
+
+<details>
+<summary>浮点帧数转整数</summary>
+
+将浮点值 `7.875` 转换为整数帧数。
+
+示例节点　[VFI FloatToInt](docs-cn/ports-01.md#node-1)
+
+![浮点帧数转整数](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>用 GMFSS 补帧并导出 GIF</summary>
+
+![用 GMFSS 补帧并导出 GIF](example.png)
+
+</details>
+
+## ComfyUI 工作流
+
+[浮点帧数转整数 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/034-frame-count-conversion.json)
+
+预览文本应包含 `7`。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.16**　·　**16** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-frame-interpolation-offline@1.0.16 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **VFI FloatToInt**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `RIFE VFI (recommend rife4.25+)`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [VFI FloatToInt](docs-cn/ports-01.md#node-1) | `VFI FloatToInt` | 1 / 0 | `INT` |
-| [AMT VFI](docs-cn/ports-01.md#node-2) | `AMT VFI` | 4 / 1 | `IMAGE` |
-| [ATM VFI (only supports 2x multiplier)](docs-cn/ports-01.md#node-3) | `ATM VFI` | 5 / 1 | `IMAGE` |
-| [CAIN VFI](docs-cn/ports-01.md#node-4) | `CAIN VFI` | 4 / 1 | `IMAGE` |
-| [FILM VFI](docs-cn/ports-01.md#node-5) | `FILM VFI` | 4 / 1 | `IMAGE` |
-| [FLAVR VFI](docs-cn/ports-01.md#node-6) | `FLAVR VFI` | 5 / 1 | `IMAGE` |
-| [GMFSS Fortuna VFI](docs-cn/ports-01.md#node-7) | `GMFSS Fortuna VFI` | 4 / 1 | `IMAGE` |
-| [IFRNet VFI](docs-cn/ports-01.md#node-8) | `IFRNet VFI` | 5 / 1 | `IMAGE` |
-| [IFUnet VFI](docs-cn/ports-01.md#node-9) | `IFUnet VFI` | 6 / 1 | `IMAGE` |
-| [M2M VFI](docs-cn/ports-01.md#node-10) | `M2M VFI` | 4 / 1 | `IMAGE` |
-| [Make Interpolation State List](docs-cn/ports-02.md#node-11) | `Make Interpolation State List` | 2 / 0 | `INTERPOLATION_STATES` |
-| [MOMO VFI (only supports 2x multiplier)](docs-cn/ports-02.md#node-12) | `MOMO VFI` | 5 / 1 | `IMAGE` |
-| [RIFE VFI (recommend rife4.25+)](docs-cn/ports-02.md#node-13) | `RIFE VFI` | 10 / 1 | `IMAGE` |
-| [Sepconv VFI](docs-cn/ports-02.md#node-14) | `Sepconv VFI` | 4 / 1 | `IMAGE` |
-| [STMFNet VFI](docs-cn/ports-02.md#node-15) | `STMFNet VFI` | 5 / 1 | `IMAGE` |
-| [KSampler Gradually Adding More Denoise (efficient)](docs-cn/ports-02.md#node-16) | `KSampler Gradually Adding More Denoise (efficient)` | 12 / 1 | `MODEL` · `CONDITIONING` · `LATENT` … |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
