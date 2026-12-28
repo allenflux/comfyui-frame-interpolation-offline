@@ -11,7 +11,7 @@
 # https://github.com/danielism97/ST-MFNet/blob/main/models/misc/pwcnet.py
 # https://github.com/danielism97/ST-MFNet/blob/main/models/misc/correlation/correlation.py
 from torch.nn import functional as F
-from torch.utils.model_zoo import load_url as load_state_dict_from_url
+from vfi_utils import load_local_state_dict_from_url
 import cv2
 import math
 import numpy
@@ -537,7 +537,7 @@ class PWCNet(torch.nn.Module):
         self.load_state_dict(
             {
                 strKey.replace("module", "net"): tenWeight
-                for strKey, tenWeight in torch.hub.load_state_dict_from_url(
+                for strKey, tenWeight in load_local_state_dict_from_url(
                     url="http://content.sniklaus.com/github/pytorch-pwc/network-"
                     + "default"
                     + ".pytorch",
@@ -982,7 +982,7 @@ def _video_resnet(arch, pretrained=False, progress=True, **kwargs):
     model = VideoResNet(**kwargs)
 
     if pretrained:
-        state_dict = load_state_dict_from_url(model_urls[arch], progress=progress, model_dir=get_ckpt_container_path(MODEL_TYPE))
+        state_dict = load_local_state_dict_from_url(model_urls[arch], progress=progress, model_dir=get_ckpt_container_path(MODEL_TYPE))
         model.load_state_dict(state_dict)
     return model
 
@@ -2290,7 +2290,7 @@ class Network(torch.nn.Module):
         self.load_state_dict(
             {
                 strKey.replace("module", "net"): tenWeight
-                for strKey, tenWeight in torch.hub.load_state_dict_from_url(
+                for strKey, tenWeight in load_local_state_dict_from_url(
                     url="http://content.sniklaus.com/github/pytorch-pwc/network-"
                     + "default"
                     + ".pytorch",

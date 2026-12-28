@@ -1,6 +1,7 @@
 import torch
 import pathlib
 from vfi_utils import load_file_from_github_release, preprocess_frames, postprocess_frames
+from vfi_utils import load_local_state_dict
 import typing
 from comfy.model_management import get_torch_device
 from vfi_utils import generic_frame_loop, InterpolationStateList
@@ -42,7 +43,7 @@ class IFRNet_VFI:
         from .IFRNet_L_arch import IRFNet_L
         model_path = load_file_from_github_release(MODEL_TYPE, ckpt_name)
         interpolation_model = IRFNet_S() if 'S' in ckpt_name else IRFNet_L()
-        interpolation_model.load_state_dict(torch.load(model_path))
+        interpolation_model.load_state_dict(load_local_state_dict(model_path))
         interpolation_model.eval().to(get_torch_device())
         frames = preprocess_frames(frames)
         

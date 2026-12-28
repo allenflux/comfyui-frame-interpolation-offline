@@ -17,6 +17,7 @@ from comfy.model_management import get_torch_device, soft_empty_cache
 import numpy as np
 import typing
 from vfi_utils import InterpolationStateList, load_file_from_github_release, preprocess_frames, postprocess_frames, assert_batch_size
+from vfi_utils import load_local_state_dict
 import pathlib
 import warnings
 import gc
@@ -63,7 +64,7 @@ class STMFNet_VFI:
         interpolation_states = optional_interpolation_states
         model_path = load_file_from_github_release(MODEL_TYPE, ckpt_name)
         model = STMFNet_Model()
-        model.load_state_dict(torch.load(model_path)['state_dict'])
+        model.load_state_dict(load_local_state_dict(model_path)['state_dict'])
         model = model.eval().to(device)
 
         frames = preprocess_frames(frames)

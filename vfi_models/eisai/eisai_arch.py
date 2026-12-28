@@ -18,6 +18,7 @@ https://github.com/ShuhongChen/eisai-anime-interpolator/blob/master/_train/frame
 """
 
 import copy
+from vfi_utils import load_local_state_dict
 import cv2
 import torch.nn.functional as F
 import torchvision.transforms.functional as F
@@ -1238,6 +1239,7 @@ def flownet2(img_a, img_b, mode="shm", back=False):
             "back": back,
             # 'vis': vis,
         },
+        timeout=(5, 30),
     )
 
     # return
@@ -2568,7 +2570,7 @@ class RAFT(nn.Module):
             )
         )
         if path is not None:
-            sd = torch.load(path)["model_state_dict"]
+            sd = load_local_state_dict(path)["model_state_dict"]
             self.raft.load_state_dict(
                 {
                     k[len("module.flownet.") :]: v

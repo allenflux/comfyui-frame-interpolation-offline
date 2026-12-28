@@ -17,7 +17,7 @@ from comfy.model_management import get_torch_device, soft_empty_cache
 import bisect
 import numpy as np
 import typing
-from vfi_utils import InterpolationStateList, load_file_from_github_release, preprocess_frames, postprocess_frames
+from vfi_utils import load_verified_film, InterpolationStateList, load_file_from_github_release, preprocess_frames, postprocess_frames
 import pathlib
 import gc
 
@@ -85,7 +85,7 @@ class FILM_VFI:
     ):
         interpolation_states = optional_interpolation_states
         model_path = load_file_from_github_release(MODEL_TYPE, ckpt_name)
-        model = torch.jit.load(model_path, map_location='cpu')
+        model = load_verified_film(model_path)
         model.eval()
         model = model.to(DEVICE)
         dtype = torch.float32

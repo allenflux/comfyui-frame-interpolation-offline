@@ -19,6 +19,7 @@ import bisect
 import numpy as np
 import typing
 from vfi_utils import InterpolationStateList, load_file_from_github_release, preprocess_frames, postprocess_frames
+from vfi_utils import load_local_state_dict
 import pathlib
 import gc
 
@@ -133,7 +134,7 @@ class MOMO_VFI:
 
         model_path = load_file_from_github_release(MODEL_TYPE, ckpt_name)
         device = get_torch_device()
-        checkpoint = torch.load(model_path, map_location='cpu')
+        checkpoint = load_local_state_dict(model_path, map_location='cpu')
         param = checkpoint['model']
         model.load_state_dict(param, strict=True)
         model.eval()

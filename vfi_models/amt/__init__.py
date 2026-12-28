@@ -3,6 +3,7 @@ import torch
 from torch.utils.data import DataLoader
 import pathlib
 from vfi_utils import load_file_from_direct_url, preprocess_frames, postprocess_frames, generic_frame_loop, InterpolationStateList
+from vfi_utils import load_local_state_dict
 import typing
 from comfy.model_management import get_torch_device
 from .amt_arch import AMT_S, AMT_L, AMT_G, InputPadder
@@ -62,7 +63,7 @@ class AMT_VFI:
         ckpt_config = CKPT_CONFIGS[ckpt_name]
 
         interpolation_model = ckpt_config["network"](**ckpt_config["params"])
-        interpolation_model.load_state_dict(torch.load(model_path)["state_dict"])
+        interpolation_model.load_state_dict(load_local_state_dict(model_path)["state_dict"])
         interpolation_model.eval().to(get_torch_device())
 
         frames = preprocess_frames(frames)

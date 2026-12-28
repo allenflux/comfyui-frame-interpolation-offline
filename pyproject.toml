@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-frame-interpolation-offline"
 description = "Offline-ready, memory-guarded repackaging of ComfyUI-Frame-Interpolation with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
-version = "1.0.12"
+version = "1.0.17"
 license = { file = "LICENSE" }
 dependencies = []
 
@@ -10,6 +10,6 @@ Repository = "https://github.com/allenflux/comfyui-frame-interpolation-offline"
 Upstream = "https://github.com/Fannovel16/ComfyUI-Frame-Interpolation"
 
 [tool.comfy]
-PublisherId = "thirdparty"
+PublisherId = "allenflux"
 DisplayName = "ComfyUI-Frame-Interpolation (Offline)"
 Icon = ""

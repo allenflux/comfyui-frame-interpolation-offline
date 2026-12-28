@@ -17,6 +17,7 @@ https://github.com/98mxr/GMFSS_Fortuna/blob/b5d0bd544e3f1eee6a059e49c69bcd3124c8
 """
 
 from torch import nn
+from vfi_utils import load_local_state_dict
 from torch.nn import functional as F
 from torch.nn.modules.utils import _pair
 import numpy as np
@@ -1710,13 +1711,13 @@ class Model:
 
     def load_model(self, path_dict):
         #models/GMFSS_fortuna_flownet.pkl
-        self.flownet.load_state_dict(torch.load(path_dict["flownet"]))
+        self.flownet.load_state_dict(load_local_state_dict(path_dict["flownet"]))
         #models/GMFSS_fortuna_metric.pkl
-        self.metricnet.load_state_dict(torch.load(path_dict["metricnet"]))
+        self.metricnet.load_state_dict(load_local_state_dict(path_dict["metricnet"]))
         #models/GMFSS_fortuna_feat.pkl
-        self.feat_ext.load_state_dict(torch.load(path_dict["feat_ext"]))
+        self.feat_ext.load_state_dict(load_local_state_dict(path_dict["feat_ext"]))
         #models/GMFSS_fortuna_fusionnet.pkl
-        self.fusionnet.load_state_dict(torch.load(path_dict["fusionnet"]))
+        self.fusionnet.load_state_dict(load_local_state_dict(path_dict["fusionnet"]))
 
     def reuse(self, img0, img1, scale):
         feat11, feat12, feat13 = self.feat_ext(img0)

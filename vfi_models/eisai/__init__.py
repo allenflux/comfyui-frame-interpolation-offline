@@ -1,5 +1,6 @@
 import pathlib
 from vfi_utils import load_file_from_github_release, preprocess_frames, postprocess_frames, generic_frame_loop, InterpolationStateList
+from vfi_utils import load_local_state_dict
 import typing
 import torch
 import torch.nn as nn
@@ -20,11 +21,11 @@ class EISAI(nn.Module):
         self.raft.to(get_torch_device()).eval()
 
         self.ssl = SoftsplatLite()
-        self.ssl.load_state_dict(torch.load(load_file_from_github_release(MODEL_TYPE, model_file_names["ssl"])))
+        self.ssl.load_state_dict(load_local_state_dict(load_file_from_github_release(MODEL_TYPE, model_file_names["ssl"])))
         self.ssl.to(get_torch_device()).eval()
 
         self.dtm = DTM()
-        self.dtm.load_state_dict(torch.load(load_file_from_github_release(MODEL_TYPE, model_file_names["dtm"])))
+        self.dtm.load_state_dict(load_local_state_dict(load_file_from_github_release(MODEL_TYPE, model_file_names["dtm"])))
         self.dtm.to(get_torch_device()).eval()
     
     def forward(self, img0, img1, t):

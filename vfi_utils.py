@@ -1,49 +1,25 @@
 import yaml
 import os
-from torch.hub import download_url_to_file, get_dir
+from torch.hub import get_dir
+from pathlib import Path
+from hashlib import file_digest
+import hmac
+import re
 from urllib.parse import urlparse
 import torch
 import typing
-import traceback
 import einops
 import gc
 import torchvision.transforms.functional as transform
 from comfy.model_management import soft_empty_cache, get_torch_device
 import numpy as np
 
-BASE_MODEL_DOWNLOAD_URLS = [
-    "https://github.com/styler00dollar/VSGAN-tensorrt-docker/releases/download/models/",
-    "https://github.com/Fannovel16/ComfyUI-Frame-Interpolation/releases/download/models/",
-    "https://github.com/dajes/frame-interpolation-pytorch/releases/download/v1.0.0/"
-]
-
-# Per-file fallback URLs for models no longer hosted at the base URLs above.
-# Each entry is a list of mirrors tried in order.
-CKPT_FALLBACK_URLS = {
-    "rife47.pth": [
-        "https://huggingface.co/marduk191/rife/resolve/main/rife47.pth",
-        "https://huggingface.co/wavespeed/misc/resolve/main/rife/rife47.pth",
-        "https://huggingface.co/MachineDelusions/RIFE/resolve/main/rife47.pth",
-        "https://huggingface.co/jasonot/mycomfyui/resolve/main/rife47.pth",
-    ],
-    "rife49.pth": [
-        "https://huggingface.co/marduk191/rife/resolve/main/rife49.pth",
-        "https://huggingface.co/hfmaster/models-moved/resolve/main/rife/rife49.pth",
-        "https://huggingface.co/MachineDelusions/RIFE/resolve/main/rife49.pth",
-        "https://huggingface.co/Isi99999/Frame_Interpolation_Models/resolve/main/rife49.pth",
-    ],
-    "sudo_rife4_269.662_testV1_scale1.pth": [
-        "https://huggingface.co/marduk191/rife/resolve/main/sudo_rife4_269.662_testV1_scale1.pth",
-        "https://huggingface.co/uwg/upscaler/resolve/main/ESRGAN/sudo_rife4_269.662_testV1_scale1.pth",
-        "https://huggingface.co/licyk/sd-upscaler-models/resolve/main/ESRGAN/sudo_rife4_269.662_testV1_scale1.pth",
-    ],
-}
-
 config_path = os.path.join(os.path.dirname(__file__), "./config.yaml")
-if os.path.exists(config_path):
-    config = yaml.load(open(config_path, "r"), Loader=yaml.FullLoader)
-else:
-    raise Exception("config.yaml file is neccessary, plz recreate the config file by downloading it from https://github.com/Fannovel16/ComfyUI-Frame-Interpolation")
+try:
+    with open(config_path, encoding="utf-8") as stream:
+        config = yaml.safe_load(stream)
+except FileNotFoundError as exc:
+    raise RuntimeError("[Frame Interpolation] 缺少包内 config.yaml。请重新解压节点 ZIP。") from exc
 DEVICE = get_torch_device()
 
 class InterpolationStateList():
@@ -82,59 +58,64 @@ class MakeInterpolationStateList:
         
         
 def get_ckpt_container_path(model_type):
-    return os.path.abspath(os.path.join(os.path.dirname(__file__), config["ckpts_path"], model_type))
+    configured = os.environ.get("COMFYUI_VFI_CHECKPOINTS", "").strip()
+    root = Path(configured).expanduser() if configured else Path(__file__).parent / config["ckpts_path"]
+    return str(root.resolve() / model_type)
 
-def load_file_from_url(url, model_dir=None, progress=True, file_name=None):
-    """Load file form http url, will download models if necessary.
 
-    Ref:https://github.com/1adrianb/face-alignment/blob/master/face_alignment/utils.py
+def _local_checkpoint(model_dir, filename):
+    base = Path(model_dir).resolve()
+    if not filename or Path(filename).name != filename or filename in {".", ".."}:
+        raise ValueError(f"[Frame Interpolation] 无效的 ckpt_name={filename!r}。请选择原工作流对应的文件名。")
+    path = (base / filename).resolve()
+    if not path.is_relative_to(base) or not path.is_file():
+        raise FileNotFoundError(
+            f"[Frame Interpolation] 缺少权重 {filename!r}。请将有授权的模型文件放入 "
+            f"{base} 后重新执行。可以设置 COMFYUI_VFI_CHECKPOINTS 指向离线权重根目录。"
+        )
+    return str(path)
 
-    Args:
-        url (str): URL to be downloaded.
-        model_dir (str): The path to save the downloaded model. Should be a full path. If None, use pytorch hub_dir.
-            Default: None.
-        progress (bool): Whether to show the download progress. Default: True.
-        file_name (str): The downloaded file name. If None, use the file name in the url. Default: None.
-
-    Returns:
-        str: The path to the downloaded file.
-    """
-    if model_dir is None:  # use the pytorch hub_dir
-        hub_dir = get_dir()
-        model_dir = os.path.join(hub_dir, 'checkpoints')
-
-    os.makedirs(model_dir, exist_ok=True)
-
-    parts = urlparse(url)
-    file_name = os.path.basename(parts.path)
-    if file_name is not None:
-        file_name = file_name
-    cached_file = os.path.abspath(os.path.join(model_dir, file_name))
-    if not os.path.exists(cached_file):
-        print(f'Downloading: "{url}" to {cached_file}\n')
-        download_url_to_file(url, cached_file, hash_prefix=None, progress=progress)
-    return cached_file
 
 def load_file_from_github_release(model_type, ckpt_name):
-    error_strs = []
-    all_urls = [base + ckpt_name for base in BASE_MODEL_DOWNLOAD_URLS]
-    all_urls += CKPT_FALLBACK_URLS.get(ckpt_name, [])
+    return _local_checkpoint(get_ckpt_container_path(model_type), ckpt_name)
 
-    for i, url in enumerate(all_urls):
-        try:
-            return load_file_from_url(url, get_ckpt_container_path(model_type))
-        except Exception:
-            traceback_str = traceback.format_exc()
-            if i < len(all_urls) - 1:
-                print("Failed! Trying another endpoint.")
-            error_strs.append(f"Error when downloading from: {url}\n\n{traceback_str}")
-
-    error_str = '\n\n'.join(error_strs)
-    raise Exception(f"Tried all urls to download {ckpt_name} but no success. Below is the error log:\n\n{error_str}")
-                
 
 def load_file_from_direct_url(model_type, url):
-    return load_file_from_url(url, get_ckpt_container_path(model_type))
+    return load_file_from_github_release(model_type, Path(urlparse(url).path).name)
+
+
+def load_local_state_dict(*args, **kwargs):
+    kwargs["weights_only"] = True
+    try:
+        return torch.load(*args, **kwargs)
+    except Exception as exc:
+        filename = Path(args[0]).name if args and isinstance(args[0], (str, os.PathLike)) else "<checkpoint>"
+        raise ValueError(
+            f"[Frame Interpolation] {filename!r} 无法作为张量 checkpoint 读取。"
+            "请核对当前模型版本并使用只包含张量状态的权重。"
+        ) from exc
+
+
+def load_local_state_dict_from_url(url, model_dir=None, map_location="cpu", progress=True):
+    filename = Path(urlparse(url).path).name
+    directory = model_dir or Path(get_dir()) / "checkpoints"
+    return load_local_state_dict(_local_checkpoint(directory, filename), map_location=map_location)
+
+
+def load_verified_film(path):
+    expected = os.environ.get("COMFYUI_VFI_FILM_SHA256", "").strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{64}", expected):
+        raise RuntimeError(
+            "[Frame Interpolation] FILM 缺少有效 COMFYUI_VFI_FILM_SHA256。"
+            "请设置可信发布方提供的 film_net_fp32.pt SHA-256（64 位十六进制）。"
+        )
+    with open(path, "rb") as stream:
+        actual = file_digest(stream, "sha256").hexdigest()
+        if not hmac.compare_digest(actual, expected):
+            raise ValueError("[Frame Interpolation] FILM 权重校验失败。请核对 film_net_fp32.pt 与 COMFYUI_VFI_FILM_SHA256。")
+        stream.seek(0)
+        return torch.jit.load(stream, map_location="cpu")
+
 
 def preprocess_frames(frames):
     return einops.rearrange(frames[..., :3], "n h w c -> n c h w")

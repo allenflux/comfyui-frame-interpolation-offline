@@ -20,6 +20,7 @@ import einops
 from torch.utils.data import DataLoader
 import pathlib
 from vfi_utils import load_file_from_github_release, preprocess_frames, postprocess_frames, InterpolationStateList
+from vfi_utils import load_local_state_dict
 import typing
 from comfy.model_management import get_torch_device
 
@@ -48,7 +49,7 @@ class XVFI_Inference(nn.Module):
             img_ch=3,
         )
         self.model = XVFInet(args).apply(weights_init).to(get_torch_device())
-        self.model.load_state_dict(torch.load(model_path, map_location=get_torch_device())["state_dict_Model"])
+        self.model.load_state_dict(load_local_state_dict(model_path, map_location=get_torch_device())["state_dict_Model"])
 
     def forward(self, I0, I1, timestep):
         #"Real" inference is called "test_custom" in the original repo

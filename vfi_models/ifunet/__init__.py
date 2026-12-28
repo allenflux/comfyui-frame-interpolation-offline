@@ -2,6 +2,7 @@ import torch
 from torch.utils.data import DataLoader
 import pathlib
 from vfi_utils import load_file_from_github_release, preprocess_frames, postprocess_frames, generic_frame_loop, InterpolationStateList
+from vfi_utils import load_local_state_dict
 import typing
 from comfy.model_management import get_torch_device
 
@@ -43,7 +44,7 @@ class IFUnet_VFI:
         from .IFUNet_arch import IFUNetModel
         model_path = load_file_from_github_release(MODEL_TYPE, ckpt_name)
         interpolation_model = IFUNetModel()
-        interpolation_model.load_state_dict(torch.load(model_path))
+        interpolation_model.load_state_dict(load_local_state_dict(model_path))
         interpolation_model.eval().to(get_torch_device())
         frames = preprocess_frames(frames)
         

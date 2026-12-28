@@ -17,6 +17,7 @@ from comfy.model_management import get_torch_device, soft_empty_cache
 import numpy as np
 import typing
 from vfi_utils import InterpolationStateList, load_file_from_github_release, preprocess_frames, postprocess_frames, assert_batch_size
+from vfi_utils import load_local_state_dict
 import pathlib
 import warnings
 from .flavr_arch import UNet_3D_3D, InputPadder
@@ -26,7 +27,7 @@ device = get_torch_device()
 NBR_FRAME = 4
 
 def build_flavr(model_path):
-    sd = torch.load(model_path)['state_dict']
+    sd = load_local_state_dict(model_path)['state_dict']
     sd = {k.partition("module.")[-1]:v for k,v in sd.items()}
 
     #Ref: Class UNet_3D_3D

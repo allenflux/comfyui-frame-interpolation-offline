@@ -16,6 +16,7 @@ import gc
 import torch
 import pathlib
 from vfi_utils import load_file_from_github_release, preprocess_frames, postprocess_frames, InterpolationStateList
+from vfi_utils import load_local_state_dict
 import typing
 from comfy.model_management import get_torch_device, soft_empty_cache
 from packaging import version
@@ -143,7 +144,7 @@ class RIFE_VFI:
         cache_key = (ckpt_name, dtype, torch_compile)
         if cache_key not in _model_cache:
             interpolation_model = IFNet(arch_ver=arch_ver)
-            interpolation_model.load_state_dict(torch.load(model_path, weights_only=False))
+            interpolation_model.load_state_dict(load_local_state_dict(model_path))
             if torch_dtype != torch.float32:
                 interpolation_model = interpolation_model.to(torch_dtype)
             interpolation_model.eval().to(device)
